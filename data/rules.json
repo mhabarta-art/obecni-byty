@@ -1,0 +1,160 @@
+{
+ "checked": "2026-11-30",
+ "disclaimer": "Shrnutí sestavené z pravidel městských částí a města Brna. Rozhodující je vždy originální znění – odkazy jsou u každé části.",
+ "deadlines": [
+  {"date": "11-30", "text": "Každý rok do 30. 11. písemně potvrdit trvání žádosti (Brno-sever, Královo Pole, Žabovřesky). Jinak vyřazení z evidence k 31. 12.", "sources": ["sever", "kralovopole", "zabovresky"]},
+  {"date": "12-31", "text": "Brno-střed: kdo za kalendářní rok nepodá žádnou platnou žádost o konkrétní byt, je k 31. 12. vyřazen z evidence (neplatí pro rok zařazení).", "sources": ["stred"]}
+ ],
+ "common": {
+  "title": "Platí ve všech městských částech",
+  "basis": "Pravidla pronájmu bytů v domech v majetku statutárního města Brna (účinnost od 20. 1. 2026)",
+  "items": [
+   "Žadatel je zletilý.",
+   "Žadatel ani manžel/ka nevlastní v ČR byt, bytový ani rodinný dům a nemá k nim věcné právo užívání (pokud neprokáže závažný důvod, proč je nemůže užívat).",
+   "Žadatel zpravidla není nájemcem jiného bytu – výjimkou je byt pro něj nevyhovující; nájemce obecního bytu musí nabídnout uvolnění stávajícího bytu.",
+   "Cizinci potřebují povolení k trvalému pobytu v ČR.",
+   "Od 1. 1. 2026 se žádost o zařazení do evidence podává na jednotném formuláři města; v žádosti se volí městské části – lze žádat ve více MČ současně.",
+   "Změny údajů (příjem, rodina, bydliště) je nutné nahlásit písemně do 30 dnů.",
+   "Po podpisu nájemní smlouvy je nutné do 60 dnů přehlásit trvalý pobyt do bytu, jinak se od 61. dne platí dvojnásobné nájemné.",
+   "Nájemné se každoročně od 1. 7. zvyšuje o inflaci (inflační doložka)."
+  ],
+  "links": [
+   {"label": "Běžné obecní byty – rozcestník města", "url": "https://bydleni.brno.cz/bezne-byty/"},
+   {"label": "Pravidla města Brna (PDF)", "url": "https://www.brno-stred.cz/download/8269"}
+  ]
+ },
+ "districts": {
+  "stred": {
+   "basis": "Pravidla pronájmu bytů v MČ Brno-střed a Kritéria výběru žadatelů, vydání č. 10, účinnost od 1. 10. 2026",
+   "summary": "Volné byty se zveřejňují na webu a úřední desce MČ. Evidovaný žadatel podá žádost o konkrétní byt; vybírá se podle bodů.",
+   "facts": [
+    ["Výběr", "body (komise bytová → Rada MČ)"],
+    ["Příjem", "≥ 1,5× první měsíční nájem"],
+    ["Žádostí na kolo", "jen 1 byt z nabídky"],
+    ["Smlouva", "na dobu určitou, max. 2 roky"],
+    ["Jistota", "1× měsíční nájem"],
+    ["Udržení v evidenci", "aspoň 1 platná žádost za rok"]
+   ],
+   "steps": [
+    {"title": "Zařazení do evidence", "text": "Formulář MČ „Žádost o zařazení do evidence žadatelů o pronájem běžného obecního bytu“ + doplnění žádosti a čestné prohlášení. Skutečnosti se dokládají kopiemi dokladů (trvalý pobyt, zdroj příjmu, oddací list, rodné listy dětí…). Podává se na podatelnu ÚMČ, Dominikánská 2."},
+    {"title": "Sledovat nabídku", "text": "Byty se zveřejňují zpravidla jednou měsíčně (nabídka bytů, byty k opravě vlastním nákladem). U každého bytu je termín prohlídky a termín pro podání žádosti."},
+    {"title": "Žádost o konkrétní byt", "text": "Formulář „Žádost o běžný obecní byt k pronájmu“ – s číslem bytu, ulicí a číslem domu, doručit do termínu uvedeného na úřední desce. Z bytů zveřejněných ve stejném období lze žádat jen o jeden."},
+    {"title": "Výběr a smlouva", "text": "Komise bytová doporučí žadatele podle bodů, rozhoduje Rada MČ. Před schválením se ověřuje vlastnictví, příjmy za posledních 6 měsíců a trvalý pobyt. Před podpisem se skládá jistota a podepisuje notářský zápis o vyklizení."}
+   ],
+   "selection": [
+    "Zaměstnání nebo podnikání, starobní/invalidní důchod, rodičovská apod.: 12 bodů (DPP/DPČ a jiné důchody 8 bodů).",
+    "Žádost s manželem/partnerem 3 b, trvalý pobyt v Brně 3 b, dítě do 3 let 4 b (starší dítě 3 b), samoživitel 2 b.",
+    "Za každý ukončený rok nepřerušené evidence 1 bod. Při rovnosti bodů rozhoduje delší doba v evidenci.",
+    "Některé byty se nabízejí s nabídkou výše nájemného (Kč/m², nejméně stanovené minimum)."
+   ],
+   "notes": [
+    "Velikost bytu podle domácnosti: 1–2 osoby max. 68 m², 3–4 osoby min. 52 m², 5 a více osob min. 68 m².",
+    "Příjmová podmínka (čistý příjem ≥ 1,5× nájem) neplatí pro byty s nájemným kategorie 1 a pro poživatele starobního důchodu.",
+    "Byty k opravě vlastním nákladem: nejprve smlouva na 6 měsíců se sníženým nájmem, uznané náklady se pak započítávají proti nájmu.",
+    "Nepravdivé údaje nebo odmítnutí přiděleného bytu = vyřazení z evidence na 2 roky."
+   ],
+   "links": [
+    {"label": "Pravidla a kritéria MČ (PDF)", "url": "https://www.brno-stred.cz/download/31955"},
+    {"label": "Žádost o pronájem obecního bytu – postup a formuláře", "url": "https://www.brno-stred.cz/urad-mc/zivotni-situace/bydleni-a-nebytove-prostory/chci-byt/zadost-o-pronajem-obecniho-bytu"},
+    {"label": "Byty – rozcestník MČ", "url": "https://www.brno-stred.cz/potrebuji-si-vyridit/byty"}
+   ]
+  },
+  "sever": {
+   "basis": "Kritéria pro pronájem obecních bytů MČ Brno-sever (účinnost od 1. 9. 2023, úprava ZMČ z 25. 6. 2025)",
+   "summary": "MČ nevede pořadník – každý volný byt se vyvěsí a pořadí se určuje jen mezi žadateli o ten konkrétní byt.",
+   "facts": [
+    ["Výběr", "body (bytová komise → Rada MČ)"],
+    ["Příjem", "čistý ≥ 2,5× nájem bytu"],
+    ["Žádostí na kolo", "jen 1 z bytů vyvěšených současně"],
+    ["Přihláška", "formulář ŽB2 na podatelnu"],
+    ["Jistota", "1× měsíční nájem"],
+    ["Obnova žádosti", "do 30. 11. každý rok"]
+   ],
+   "steps": [
+    {"title": "Zařazení do evidence (ŽB1)", "text": "Formulář ŽB1 písemně, datovou schránkou (PDF s přílohami) nebo e-mailem s uznávaným el. podpisem. Přílohy mj.: doklady totožnosti, potvrzení o bezdlužnosti, doklady o současném bydlení, příjmy za posledních 6 měsíců, výpis z katastru, doklad o zaplacení poplatku za odpad, čestné prohlášení k DPMB. Do 30 dnů po doložení přijde evidenční dopis."},
+    {"title": "Sledovat vyvěšené byty", "text": "Volné byty jsou na úřední desce (eDeska) a webu MČ, každý se závazným termínem prohlídky a termínem pro podání ŽB2."},
+    {"title": "Přihláška na byt (ŽB2)", "text": "Formulář ŽB2 + kopie evidenčního dopisu doručit na podatelnu ÚMČ, Bratislavská 70, do termínu v nabídce – rozhoduje podací razítko. Kdo je v evidenci déle než rok, dokládá aktuální doklady o bydlení a příjmech."},
+    {"title": "Obnova", "text": "Každý rok do 30. 11. písemně potvrdit zájem a doložit aktuální příjem (v roce podání se nepotvrzuje). Jinak vyřazení k 31. 12."}
+   ],
+   "selection": [
+    "Příjem ze zaměstnání, podnikání nebo dávek 25 bodů, z DPP/DPČ 10 bodů.",
+    "Trvalý pobyt v Brně 5 b (mimo Brno 2 b), věk do 35 let 2 b, s manželem/partnerem 2 b, nezletilé dítě nebo těhotenství 3 b.",
+    "Doba žádosti 12–24 měsíců 2 b, nad 24 měsíců 3 b. Dále samoživitel, věk nad 60, ZTP, tíživá sociální situace; nájemce obecního bytu −2 b.",
+    "Žadatelé, kteří nesplní všechny podmínky (příjem, úplné doklady), se do výběru nezařazují."
+   ],
+   "notes": [
+    "Příjmy manželů/registrovaných partnerů se sčítají.",
+    "MČ má vlastní tabulku přiměřeného počtu osob v bytě (viz odkazy).",
+    "Odmítnutí bytu, o který jste sami požádali a byl vám přidělen = vyřazení z evidence.",
+    "Obsah úpravy kritérií z 25. 6. 2025 je jen naskenovaný – ověřte v originále."
+   ],
+   "links": [
+    {"label": "Kritéria a pravidla MČ", "url": "https://www.sever.brno.cz/w/kriteria-pridelovani-bytu-a-pravidla-jejich-pronajmu"},
+    {"label": "Kritéria (PDF, 2023)", "url": "https://www.sever.brno.cz/documents/10670111/11906971/kriteria_pronajmu_bytu_010923.pdf/420a0d45-786e-0dd1-494e-f1920cf21879"},
+    {"label": "Formulář ŽB2 (PDF)", "url": "https://www.sever.brno.cz/documents/10670111/12056087/zb2.pdf/aa762ba2-4b9c-6d9c-d541-dcaad51220d4"},
+    {"label": "Přiměřený počet osob (PDF)", "url": "https://www.sever.brno.cz/documents/10670111/11906971/primereny_pocet_osob.pdf/dd8253a3-79ac-ec78-ad1e-17ff071827a2"}
+   ]
+  },
+  "zabovresky": {
+   "basis": "Pravidla postupu při pronájmu bytů v majetku SMB, MČ Brno-Žabovřesky (zveřejněna 27. 4. 2026)",
+   "summary": "Evidovaný žadatel se registruje na konkrétní volný byt zveřejněný na úřední desce. O novém nájemci rozhoduje Rada MČ po projednání v komisi majetkové a bytové.",
+   "facts": [
+    ["Výběr", "komise majetková a bytová → Rada MČ"],
+    ["Přihláška", "registrace na konkrétní byt"],
+    ["Zveřejnění bytu", "cca 15 dní na úřední desce"],
+    ["Obnova žádosti", "do 30. 11. každý rok"]
+   ],
+   "steps": [
+    {"title": "Zařazení do evidence", "text": "Jednotná žádost o byt na předepsaném formuláři – osobně na podatelně, poštou nebo datovou schránkou. Přílohy: nájemní/podnájemní smlouva či jiné doklady k bydlení, u rozvedených rozsudek s doložkou právní moci, u cizinců povolení k trvalému pobytu. O zařazení přijde písemné vyrozumění."},
+    {"title": "Registrace na volný byt", "text": "Volné byty jsou zveřejněny na úřední desce a webu MČ (zpravidla ~15 dní). Na konkrétní byt se evidovaný žadatel přihlašuje formulářem pro registraci bytu."},
+    {"title": "Obnova", "text": "Každoročně k 30. 11. oznámit, že na žádosti trváte."}
+   ],
+   "selection": [
+    "Bodová kritéria a podrobnosti výběru jsou v PDF pravidel MČ – web Žabovřesk se nám automaticky načíst nedaří, proto je zde zatím nemáme rozepsaná."
+   ],
+   "notes": [
+    "Odbor majetkový a bytový, budova věže, 4. patro, dv. č. 42.",
+    "Údaje o registraci a obnově vycházejí z webu MČ, nikoli přímo z PDF pravidel – před podáním si je ověřte."
+   ],
+   "links": [
+    {"label": "Pravidla postupu MČ (stránka s PDF)", "url": "https://www.zabovresky.cz/vismo/dokumenty2.asp?id_org=80902&id=29829"},
+    {"label": "Pronájem obecního bytu – postup a formuláře", "url": "https://www.zabovresky.cz/pronajem-obecniho-bytu/d-1125"}
+   ]
+  },
+  "kralovopole": {
+   "basis": "Pravidla pronájmu bytů svěřených MČ Brno-Královo Pole (účinnost od 10. 12. 2025)",
+   "summary": "Volný byt visí 15 dní na úřední desce; evidovaní žadatelé se na něj přihlásí „Závaznou registrací“. Vybírá se podle bodů, losování není.",
+   "facts": [
+    ["Výběr", "body (komise bytová → Rada MČ)"],
+    ["Přihláška", "Závazná registrace do konce zveřejnění"],
+    ["Zveřejnění bytu", "15 kalendářních dní"],
+    ["Jistota", "2× čisté měsíční nájemné"],
+    ["Smlouva", "na dobu určitou"],
+    ["Obnova žádosti", "do 30. 11. každý rok"]
+   ],
+   "steps": [
+    {"title": "Zařazení do evidence", "text": "Jednotná žádost (formulář) – datovou schránkou, přes Portál občana, poštou, osobně na podatelně (Husitská 2) nebo webovým formulářem na bydleni.brno.cz. Přílohy: úředně ověřený podpis, doklad o zaměstnání/důchodu/studiu, čestné prohlášení, výpis z katastru ne starší 2 měsíců, u cizinců trvalý pobyt. Chybějící doklady lze doplnit do 15 dnů."},
+    {"title": "Registrace na volný byt", "text": "Nabídka visí 15 kalendářních dní na úřední desce (eDeska) a webu MČ. „Závaznou registraci k pronájmu nabízeného volného bytu“ je nutné doručit listinně nebo datovou schránkou ve lhůtě zveřejnění – opožděná či neúplná registrace se nehodnotí."},
+    {"title": "Výběr a smlouva", "text": "Komise bytová sestaví pořadí a doporučí nájemce i náhradníka, rozhoduje Rada MČ. Vybraný je písemně vyzván k podpisu; předtím složí jistotu."},
+    {"title": "Obnova", "text": "Každý rok do 30. 11. písemně potvrdit trvání žádosti (podatelna, datová schránka nebo e-mail). V roce podání se nepotvrzuje. Jinak vyřazení k 31. 12."}
+   ],
+   "selection": [
+    "Zdroj příjmu (počítá se jen jeden): zaměstnání/podnikání, starobní důchod, invalidní důchod III. st. apod. 16 bodů; jiný důchod, rodičovský příspěvek, PPM 10 b; studium 7 b; dávky hmotné nouze 3 b.",
+    "Domácnost: s manželem/partnerem 3 b, s partnerem a nezletilými dětmi 5 b, jen s dětmi 3 b.",
+    "Za každý rok od podání žádosti 1 bod (max. 5). +5 b za vrácení většího obecního bytu, +1 b zaměstnanec města/školy MČ > 2 roky; každý člen komise může přidělit 1 bod.",
+    "Při rovnosti bodů má přednost dříve podaná žádost."
+   ],
+   "notes": [
+    "Žadatel s dluhem vůči městu nebo MČ nebude do evidence zapsán.",
+    "Nepřijetí přiděleného bytu je důvodem k vyřazení z evidence; nová žádost nejdříve za 12 měsíců.",
+    "Byt musí být velikostně přiměřený domácnosti (metodika Magistrátu 06/2025)."
+   ],
+   "links": [
+    {"label": "Bydlení – stránka MČ", "url": "https://kralovopole.brno.cz/w/majetek-mestske-casti"},
+    {"label": "Pravidla MČ (PDF)", "url": "https://kralovopole.brno.cz/documents/12341157/13908888/Pravidla-pronajmu-bytu-v-majetku-statutarniho-mesta-Brna-sverenych-mestske-casti-Brno-Kralovo-Pole.pdf/85a91e50-6f31-7607-32e8-05426dcf5821"},
+    {"label": "Závazná registrace (PDF)", "url": "https://kralovopole.brno.cz/documents/12341157/13908917/registrace-k-pronajmu-bytu.pdf/682d591c-d9b4-ba75-453d-e214f7603e3f"},
+    {"label": "Oznámení o trvání žádosti (PDF)", "url": "https://kralovopole.brno.cz/documents/12341157/13908917/Oznameni-o-trvani-na-zadosti-o-bezny-obecni-byt.pdf/8b1c7d15-fce3-83ff-ebdc-670153bf4b01"}
+   ]
+  }
+ }
+}

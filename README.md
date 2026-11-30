@@ -88,3 +88,5 @@ cd web && ln -sf ../data data && python -m http.server 8000   # appka na http://
 - `scraper/main.py` – sloučení s historií, archiv ukončených nabídek, stav zdrojů
 - `scraper/notify.py` – HTML e-mail
 - `web/index.html` – celá appka v jednom souboru
+- `data/rules.json` – **ručně udržované** shrnutí pravidel a postupu pro každou MČ (záložka „Jak získat byt“). Scraper ho nepřepisuje; po změně pravidel MČ upravte text a pole `checked`. Push změny tohoto souboru sám znovu nasadí web.
+- `data/docs.json` – dokumenty o pravidlech/postupu (pravidla, kritéria, formuláře), které se objevily na úředních deskách. Scraper je odfiltruje z nabídek bytů (`util.looks_like_info_doc`) a zobrazí v sekci dané MČ.

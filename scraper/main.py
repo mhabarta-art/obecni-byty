@@ -49,7 +49,21 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
     offers_list = load("offers.json", [])
     offers = {o["id"]: o for o in offers_list}
     sources = load("sources.json", {})
+    docs = {d["id"]: d for d in load("docs.json", [])}
     now = util.now_iso()
+
+    def to_doc(o: dict) -> None:
+        """Keep a rules/how-to document for the 'Jak získat byt' section instead of the offer list."""
+        prev = docs.get(o["id"], {})
+        docs[o["id"]] = {
+            "id": o["id"], "source": o["source"], "district": o.get("district"), "title": o.get("title"),
+            "url": o.get("url"), "published": o.get("published_from") or prev.get("published"),
+            "first_seen": prev.get("first_seen") or o.get("first_seen") or now, "last_seen": now,
+        }
+
+    # Self-healing: documents stored as offers by an older version are moved over.
+    for oid in [i for i, o in offers.items() if util.looks_like_info_doc(o)]:
+        to_doc(offers.pop(oid))
     snap_dir = DATA / "debug"
 
     def snapshot(name: str, html: str) -> None:
@@ -83,6 +97,13 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
         else:
             st.update(status="ok", message="")
         sources[key] = st
+
+        info = [o for o in found if util.looks_like_info_doc(o)]
+        for o in info:
+            to_doc(o)
+            offers.pop(o["id"], None)
+        found = [o for o in found if not util.looks_like_info_doc(o)]
+        st["count"] = len(found)
 
         seen_ids = set()
         for o in found:
@@ -130,6 +151,7 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
     ordered.sort(key=lambda o: not o.get("active"))
     save("offers.json", ordered)
     save("sources.json", sources)
+    save("docs.json", sorted(docs.values(), key=lambda d: d.get("first_seen", ""), reverse=True))
     save("meta.json", {"updated": now, "new_last_run": new_ids})
 
     if email:

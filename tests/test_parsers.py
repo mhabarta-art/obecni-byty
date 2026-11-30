@@ -79,9 +79,18 @@ def test_edeska():
     assert c.diagnostics["pages"] == 2
 
 
-def test_zabovresky_rss():
+def test_zabovresky_rss(tmp_path):
+    import re
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    # keep the fixture "fresh" regardless of today's date (the parser rejects feeds older than 3 days)
+    xml = re.sub(r"<lastBuildDate>.*?</lastBuildDate>",
+                 f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>",
+                 (FX / "zabovresky_rss.xml").read_text("utf-8"))
+    f = tmp_path / "rss.xml"
+    f.write_text(xml, "utf-8")
     c = ctx({})
-    offers = zabovresky.scrape("zabovresky", {"name": "Brno-Žabovřesky", "rss_file": FX / "zabovresky_rss.xml"}, c)
+    offers = zabovresky.scrape("zabovresky", {"name": "Brno-Žabovřesky", "rss_file": f}, c)
     assert len(offers) == 1  # job ad and land lease are filtered out
     o = offers[0]
     assert o["dispozice"] == "2+kk" and o["plocha_m2"] == 48.5 and o["uzaverka"] == "2026-12-09"
@@ -189,3 +198,16 @@ def test_edeska_kralovopole_category_form():
     assert [a["name"] for a in by_unit["71"]["attachments"] if "pdf" in a["name"]] == ["Brno_Hercikova_1_byt_c._71_3_1_.pdf"]
     assert (by_unit["57"]["dispozice"], by_unit["71"]["dispozice"], by_unit["18"]["dispozice"]) == ("1+kk", "3+1", "2+kk")
     assert len({o["id"] for o in offers}) == 3 and offers[0]["published_to"] == "2026-12-04"
+
+
+def test_info_docs_are_not_offers():
+    rules = {"title": "Pravidla postupu při pronájmu bytů v majetku statutárního města Brna, městské části Brno-Žabovřesky",
+             "sticky_days": 30}
+    howto = {"title": "Pronájem obecního bytu", "sticky_days": 30}
+    offer = {"title": "MČ BŽ - pronájem obecního bytu Vychodilova 12, byt č. 15", "sticky_days": 30}
+    edeska = {"title": "Nabídka na pronájem běžného obecního bytu"}  # params come from the PDF later
+    assert util.looks_like_info_doc(rules)
+    assert util.looks_like_info_doc(howto)
+    assert not util.looks_like_info_doc(offer)
+    assert not util.looks_like_info_doc(edeska)
+    assert util.looks_like_info_doc({"title": "Kritéria pro pronájem obecních bytů MČ Brno-sever"})

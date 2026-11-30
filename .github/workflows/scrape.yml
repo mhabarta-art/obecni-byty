@@ -15,7 +15,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["web/**"]
+    paths: ["web/**", "data/rules.json"]
 
 permissions:
   contents: write

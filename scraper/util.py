@@ -156,6 +156,29 @@ def looks_like_flat_offer(*texts: str) -> bool:
     return bool(_FLAT.search(t) and _OFFER.search(t) and not _NEGATIVE.search(t))
 
 
+# Documents about *how* flats are rented (rules, criteria, forms, life-situation pages) are not offers.
+# They go to data/docs.json and are shown in the "Jak získat byt" section instead of the offer grid.
+_INFO = re.compile(
+    r"pravidl|zasad\w* (postupu|pronaj)|kriteri|metodik|jednotn\w* zadost|formular|"
+    r"zadost o (zarazeni|pronajem obecniho)|evidenc\w* zadatel|trvani (na )?zadosti",
+    re.I,
+)
+
+
+def looks_like_info_doc(offer: dict) -> bool:
+    """True for rules/criteria/how-to documents that slipped through the offer filter.
+
+    Feed-based sources (no detail parsing) also produce generic pages such as "Pronájem obecního
+    bytu" (the district's how-to page): without an address or any flat parameter they are info too.
+    """
+    title = fold(offer.get("title", ""))
+    if _INFO.search(title):
+        return True
+    if offer.get("sticky_days") and not (offer.get("address") or extract_address(offer.get("title", ""))):
+        return not any(offer.get(k) for k in ("dispozice", "plocha_m2", "najem_m2", "najem_celkem", "min_nabidka_m2"))
+    return False
+
+
 # ---------------------------------------------------------------- field extraction
 
 _DATE = r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})"
