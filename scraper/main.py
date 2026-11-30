@@ -92,7 +92,9 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
 
         rows_seen = ctx.diagnostics.get("rows_seen", 0)
         st.update(fail_streak=0, last_ok=now, count=len(found), diagnostics=ctx.diagnostics)
-        if rows_seen == 0:
+        if rows_seen == 0 and ctx.diagnostics.get("no_current_offer"):
+            st.update(status="ok", message="Městská část teď nemá vypsanou žádnou nabídku (stránka s nabídkou je stažená).")
+        elif rows_seen == 0:
             st.update(status="warning", message="Na stránce nebyla nalezena žádná položka – možná se změnila struktura webu.")
         else:
             st.update(status="ok", message="")
@@ -128,7 +130,8 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
         for oid in [i for i, o in offers.items() if o["source"] == key and o.get("cj") in found_cj and i not in seen_ids]:
             del offers[oid]
         # Offers no longer on the board -> archive (only when the source worked).
-        if st["status"] == "ok":
+        # (an empty board only ends offers via their deadline, so nothing disappears before the uzávěrka)
+        if st["status"] == "ok" and rows_seen > 0:
             for o in offers.values():
                 if o["source"] == key and o["id"] not in seen_ids and o.get("active") and not o.get("sticky_days"):
                     o["active"] = False

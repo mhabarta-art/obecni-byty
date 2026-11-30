@@ -113,11 +113,15 @@ def scrape(source: str, cfg: dict, ctx: Context) -> list[dict]:
     ctx.snapshot(f"{source}-start", html)
     offers: dict[str, dict] = {}
     listings_ok = 0
+    main_listing = util.absolute(final, BYTY + DEFAULT_LISTINGS[0])
+    main_gone = False
     for listing in _listing_urls(html, final):
         try:
             lh, lfinal = ctx.fetch(listing)
         except Exception as e:  # noqa: BLE001 - a missing optional listing is fine
             util.log.info("listing %s unavailable: %s", listing, e)
+            if listing == main_listing and getattr(getattr(e, "response", None), "status_code", None) == 404:
+                main_gone = True
             continue
         listings_ok += 1
         ctx.snapshot(f"{source}-{listing.rstrip('/').rsplit('/', 1)[-1]}", lh)
@@ -147,6 +151,10 @@ def scrape(source: str, cfg: dict, ctx: Context) -> list[dict]:
             offers[o["id"]] = o
     ctx.diagnostics["listings"] = listings_ok
     ctx.diagnostics["rows_seen"] = len(offers) if listings_ok else 0
+    # The district takes the monthly offer page down after the deadline and removes it from the menu.
+    # That is "no offer right now", not a broken parser.
+    if not offers and main_gone and not any(u.rstrip("/").endswith("/nabidka-bytu") for u, _ in links(soup(html), final)):
+        ctx.diagnostics["no_current_offer"] = True
     if not listings_ok:
         raise RuntimeError("žádná stránka s nabídkou bytů nenalezena")
     for o in offers.values():

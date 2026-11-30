@@ -211,3 +211,23 @@ def test_info_docs_are_not_offers():
     assert not util.looks_like_info_doc(offer)
     assert not util.looks_like_info_doc(edeska)
     assert util.looks_like_info_doc({"title": "Kritéria pro pronájem obecních bytů MČ Brno-sever"})
+
+
+def test_stred_offer_page_taken_down():
+    """After the monthly deadline the offer page returns 404 and vanishes from the menu: not an error."""
+    import requests
+
+    start = '<main><a href="/potrebuji-si-vyridit/byty/nabidka-bytu-ovn">Nabídka bytů k opravě</a></main>'
+    empty = "<main><p>Aktuálně nejsou nabízeny žádné byty.</p></main>"
+
+    def fetch(url, binary=False, method="GET", data=None):
+        if url.rstrip("/").endswith("/nabidka-bytu"):
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError("404", response=resp)
+        return (start if url.endswith("/byty") else empty), url
+
+    c = Context(known={}, snapshot=lambda n, h: None, fetch=fetch)
+    cfg = {"name": "Brno-střed", "url": "https://www.brno-stred.cz/potrebuji-si-vyridit/byty"}
+    assert brnostred.scrape("stred", cfg, c) == []
+    assert c.diagnostics["no_current_offer"] is True
