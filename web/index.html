@@ -127,6 +127,7 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.02em}
 .typ span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft)}
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
 .links a,.links button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;text-decoration:none;cursor:pointer}
+.links button.ok{color:var(--accent);border-color:var(--accent)}
 .note{margin-top:22px;font-size:12px;color:var(--muted)}
 /* "Jak získat byt": calm reading layout, one column */
 .rules{max-width:780px}
@@ -548,11 +549,13 @@ function openDetail(id){
       ${o.virtual_tour ? `<a href="${esc(safe(o.virtual_tour))}" target="_blank" rel="noopener">3D prohlídka</a>` : ""}
       <a href="${esc(mapUrl)}" target="_blank" rel="noopener">Mapa</a>
       ${o.uzaverka || o.prohlidka ? `<button id="ics">Do kalendáře</button>` : ""}
+      <button id="share" aria-live="polite">Kopírovat odkaz</button>
     </div>
     ${o.pdf_text_missing ? '<p class="note">Příloha je naskenovaná, část údajů je jen v PDF.</p>' : ""}`;
   fillImage(dr.querySelector("#d-img"), o, 920, 614);
   dr.querySelector("#close").onclick = closeDetail;
   dr.querySelector("#ics")?.addEventListener("click", () => ics(o));
+  dr.querySelector("#share").onclick = e => copyLink(o, e.currentTarget);
   dr.classList.add("open"); dr.setAttribute("aria-hidden", "false");
   document.getElementById("scrim").classList.add("open");
   dr.scrollTop = 0; dr.querySelector("#close").focus();
@@ -563,6 +566,21 @@ function closeDetail(){
   dr.classList.remove("open"); dr.setAttribute("aria-hidden", "true");
   document.getElementById("scrim").classList.remove("open");
   history.replaceState(null, "", location.pathname + location.search);
+}
+
+// Copy a direct link to this offer (the #id opens the detail on load).
+async function copyLink(o, btn){
+  const url = location.origin + location.pathname + "#" + encodeURIComponent(o.id);
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch {
+    const ta = Object.assign(document.createElement("textarea"), {value: url, readOnly: true});
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch {} ta.remove();
+  }
+  btn.textContent = ok ? "Odkaz zkopírován ✓" : "Kopírování se nepovedlo";
+  btn.classList.toggle("ok", ok);
+  clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = "Kopírovat odkaz"; btn.classList.remove("ok"); }, 2000);
 }
 
 function ics(o){
@@ -621,7 +639,8 @@ const getJson = (p, d) => fetch(p + "?t=" + Date.now()).then(r => r.ok ? r.json(
   [offers, sources, meta, rules, docs] = await Promise.all([getJson("data/offers.json", []), getJson("data/sources.json", {}),
     getJson("data/meta.json", {}), getJson("data/rules.json", null), getJson("data/docs.json", [])]);
   renderBar(); renderTools(); renderToggle(); render();
-  const id = location.hash.slice(1); if (id) openDetail(id);
+  const id = decodeURIComponent(location.hash.slice(1)); if (id) openDetail(id);
+  addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h) openDetail(h); });
   // Pick up a fresh run without a manual reload (checks a tiny file once a minute while visible).
   setInterval(async () => {
     if (document.visibilityState !== "visible") return;
