@@ -13,7 +13,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "3881952d7ca0",
   "kategorie": "III",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 240.0,
   "photos": [
    {
@@ -94,7 +94,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "f60c3875004c",
   "kategorie": "II",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 180.0,
   "photos": [
    {
@@ -175,7 +175,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "8f058149982e",
   "kategorie": "I",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 132.0,
   "photos": [
    {
@@ -256,7 +256,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "dbe6a10501b5",
   "kategorie": "I",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 132.0,
   "photos": [
    {
@@ -329,7 +329,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "82f0a13d5e1b",
   "kategorie": "III",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 240.0,
   "photos": [
    {
@@ -426,7 +426,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "1e075248e194",
   "kategorie": "III",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 240.0,
   "photos": [
    {
@@ -519,7 +519,7 @@
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "620d9c563a5a",
   "kategorie": "I",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_m2": 132.0,
   "photos": [
    {
@@ -613,7 +613,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "1492db7602ce",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 5713.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -636,7 +636,7 @@
   "district": "Brno-Žabovřesky",
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "fa00f51bf0a1",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "photos": [],
   "published_from": "2026-11-30",
   "reminded": false,
@@ -652,7 +652,7 @@
   "district": "Brno-Žabovřesky",
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "93f15d0c962d",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "photos": [],
   "published_from": "2026-11-30",
   "reminded": false,
@@ -668,7 +668,7 @@
   "district": "Brno-Žabovřesky",
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "9cf7422ce2f7",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "photos": [],
   "published_from": "2026-11-30",
   "reminded": false,
@@ -684,7 +684,7 @@
   "district": "Brno-Žabovřesky",
   "first_seen": "2026-12-01T19:19:29+00:00",
   "id": "54b01b9c0a36",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "photos": [],
   "published_from": "2026-11-30",
   "reminded": false,
@@ -712,7 +712,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "6fc67da02af3",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 10254.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -747,7 +747,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "2f0e5690dd4f",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 6906.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -782,7 +782,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "e3a2e643c6a5",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 11823.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -817,7 +817,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "0fa85117cc49",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 26853.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -852,7 +852,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "e0d1f057bc4f",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 8700.0,
   "najem_m2": 185.9,
   "pdf_checked": 2,
@@ -887,7 +887,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "797f5f91dfe6",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 8234.0,
   "najem_m2": 168.48,
   "pdf_checked": 2,
@@ -922,7 +922,7 @@
   "district": "Brno-sever",
   "first_seen": "2026-11-27T15:00:46+00:00",
   "id": "7e3730ec25dc",
-  "last_seen": "2026-12-04T05:55:00+00:00",
+  "last_seen": "2026-12-05T14:18:48+00:00",
   "najem_celkem": 8306.0,
   "najem_m2": 168.48,
   "pdf_checked": 2,
@@ -937,127 +937,6 @@
   "title": "Nováčkova 4, byt 13, 2+kk",
   "url": "https://edeska.brno.cz/eDeska04/eDeskaDetail.jsp?detailId=38150",
   "vytah": false
- },
- {
-  "active": true,
-  "address": "Herčíkova 1",
-  "attachments": [
-   {
-    "name": "detail",
-    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
-   },
-   {
-    "name": "Brno_Hercikova_1_byt_c._57_1_kk_.pdf",
-    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19405"
-   }
-  ],
-  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
-  "cj": "BKPO/039451/2026/2700/KRAO BYT",
-  "dispozice": "1+kk",
-  "district": "Brno-Královo Pole",
-  "first_seen": "2026-11-23T12:55:00+00:00",
-  "id": "8eff591bf85a",
-  "last_seen": "2026-12-04T05:55:00+00:00",
-  "najem_celkem": 5045.0,
-  "najem_m2": 174.29,
-  "pdf_checked": 2,
-  "photos": [],
-  "plocha_m2": 28.95,
-  "podlazi": "10. NP",
-  "prohlidka": "2026-11-23T16:00",
-  "published_from": "2026-11-18",
-  "published_to": "2026-12-04",
-  "reminded": false,
-  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
-  "source": "kralovopole",
-  "title": "Herčíkova 1, byt č. 57",
-  "typ": [
-   "byt zvláštního určení"
-  ],
-  "unit": "57",
-  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
-  "vytah": true
- },
- {
-  "active": true,
-  "address": "Herčíkova 1",
-  "attachments": [
-   {
-    "name": "detail",
-    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
-   },
-   {
-    "name": "Brno_Hercikova_1_byt_c._71_3_1_.pdf",
-    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19404"
-   }
-  ],
-  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
-  "cj": "BKPO/039451/2026/2700/KRAO BYT",
-  "dispozice": "3+1",
-  "district": "Brno-Královo Pole",
-  "first_seen": "2026-11-23T12:55:00+00:00",
-  "id": "bc758a623e19",
-  "last_seen": "2026-12-04T05:55:00+00:00",
-  "najem_celkem": 12188.0,
-  "najem_m2": 174.29,
-  "pdf_checked": 2,
-  "photos": [],
-  "plocha_m2": 69.93,
-  "podlazi": "12. NP",
-  "prohlidka": "2026-11-23T15:30",
-  "published_from": "2026-11-18",
-  "published_to": "2026-12-04",
-  "reminded": false,
-  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
-  "source": "kralovopole",
-  "title": "Herčíkova 1, byt č. 71",
-  "typ": [
-   "byt zvláštního určení"
-  ],
-  "unit": "71",
-  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
-  "vytah": true
- },
- {
-  "active": true,
-  "address": "Rybníček 1",
-  "attachments": [
-   {
-    "name": "detail",
-    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
-   },
-   {
-    "name": "Brno_Rybnicek_1_byt_c._18_2_kk_.pdf",
-    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19403"
-   }
-  ],
-  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
-  "cj": "BKPO/039451/2026/2700/KRAO BYT",
-  "dispozice": "2+kk",
-  "district": "Brno-Královo Pole",
-  "first_seen": "2026-11-23T12:55:00+00:00",
-  "id": "c3278543f247",
-  "last_seen": "2026-12-04T05:55:00+00:00",
-  "najem_celkem": 7632.0,
-  "najem_m2": 174.29,
-  "pdf_checked": 2,
-  "photos": [],
-  "plocha_m2": 43.79,
-  "podlazi": "4. NP",
-  "prohlidka": "2026-11-25T16:30",
-  "published_from": "2026-11-18",
-  "published_to": "2026-12-04",
-  "reminded": false,
-  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole a splňují níže uvedené specifické podmínky mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské č",
-  "source": "kralovopole",
-  "title": "Rybníček 1, byt č. 18",
-  "typ": [
-   "byt zvláštního určení",
-   "startovací byt"
-  ],
-  "unit": "18",
-  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
-  "vytah": true
  },
  {
   "active": false,
@@ -1093,6 +972,130 @@
   "source": "sever",
   "title": "Janouškova 15, byt 15, 1+1",
   "url": "https://edeska.brno.cz/eDeska04/eDeskaDetail.jsp?detailId=38129",
+  "vytah": true
+ },
+ {
+  "active": false,
+  "address": "Herčíkova 1",
+  "attachments": [
+   {
+    "name": "detail",
+    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
+   },
+   {
+    "name": "Brno_Hercikova_1_byt_c._57_1_kk_.pdf",
+    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19405"
+   }
+  ],
+  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
+  "cj": "BKPO/039451/2026/2700/KRAO BYT",
+  "dispozice": "1+kk",
+  "district": "Brno-Královo Pole",
+  "first_seen": "2026-11-23T12:55:00+00:00",
+  "gone_since": "2026-12-05T14:18:48+00:00",
+  "id": "8eff591bf85a",
+  "last_seen": "2026-12-04T05:55:00+00:00",
+  "najem_celkem": 5045.0,
+  "najem_m2": 174.29,
+  "pdf_checked": 2,
+  "photos": [],
+  "plocha_m2": 28.95,
+  "podlazi": "10. NP",
+  "prohlidka": "2026-11-23T16:00",
+  "published_from": "2026-11-18",
+  "published_to": "2026-12-04",
+  "reminded": false,
+  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
+  "source": "kralovopole",
+  "title": "Herčíkova 1, byt č. 57",
+  "typ": [
+   "byt zvláštního určení"
+  ],
+  "unit": "57",
+  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
+  "vytah": true
+ },
+ {
+  "active": false,
+  "address": "Herčíkova 1",
+  "attachments": [
+   {
+    "name": "detail",
+    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
+   },
+   {
+    "name": "Brno_Hercikova_1_byt_c._71_3_1_.pdf",
+    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19404"
+   }
+  ],
+  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
+  "cj": "BKPO/039451/2026/2700/KRAO BYT",
+  "dispozice": "3+1",
+  "district": "Brno-Královo Pole",
+  "first_seen": "2026-11-23T12:55:00+00:00",
+  "gone_since": "2026-12-05T14:18:48+00:00",
+  "id": "bc758a623e19",
+  "last_seen": "2026-12-04T05:55:00+00:00",
+  "najem_celkem": 12188.0,
+  "najem_m2": 174.29,
+  "pdf_checked": 2,
+  "photos": [],
+  "plocha_m2": 69.93,
+  "podlazi": "12. NP",
+  "prohlidka": "2026-11-23T15:30",
+  "published_from": "2026-11-18",
+  "published_to": "2026-12-04",
+  "reminded": false,
+  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
+  "source": "kralovopole",
+  "title": "Herčíkova 1, byt č. 71",
+  "typ": [
+   "byt zvláštního určení"
+  ],
+  "unit": "71",
+  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
+  "vytah": true
+ },
+ {
+  "active": false,
+  "address": "Rybníček 1",
+  "attachments": [
+   {
+    "name": "detail",
+    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402"
+   },
+   {
+    "name": "Brno_Rybnicek_1_byt_c._18_2_kk_.pdf",
+    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19403"
+   }
+  ],
+  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
+  "cj": "BKPO/039451/2026/2700/KRAO BYT",
+  "dispozice": "2+kk",
+  "district": "Brno-Královo Pole",
+  "first_seen": "2026-11-23T12:55:00+00:00",
+  "gone_since": "2026-12-05T14:18:48+00:00",
+  "id": "c3278543f247",
+  "last_seen": "2026-12-04T05:55:00+00:00",
+  "najem_celkem": 7632.0,
+  "najem_m2": 174.29,
+  "pdf_checked": 2,
+  "photos": [],
+  "plocha_m2": 43.79,
+  "podlazi": "4. NP",
+  "prohlidka": "2026-11-25T16:30",
+  "published_from": "2026-11-18",
+  "published_to": "2026-12-04",
+  "reminded": false,
+  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 18.11.2026 – 03.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole a splňují níže uvedené specifické podmínky mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské č",
+  "source": "kralovopole",
+  "title": "Rybníček 1, byt č. 18",
+  "typ": [
+   "byt zvláštního určení",
+   "startovací byt"
+  ],
+  "unit": "18",
+  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19402",
   "vytah": true
  },
  {
