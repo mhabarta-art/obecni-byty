@@ -8,8 +8,8 @@
    "rows_seen": 5
   },
   "fail_streak": 0,
-  "last_ok": "2026-12-08T16:38:53+00:00",
-  "last_run": "2026-12-08T16:38:53+00:00",
+  "last_ok": "2026-12-09T18:56:07+00:00",
+  "last_run": "2026-12-09T18:56:07+00:00",
   "message": "",
   "name": "Brno-Královo Pole",
   "status": "ok"
@@ -23,8 +23,8 @@
    "rows_seen": 10
   },
   "fail_streak": 0,
-  "last_ok": "2026-12-08T16:38:53+00:00",
-  "last_run": "2026-12-08T16:38:53+00:00",
+  "last_ok": "2026-12-09T18:56:07+00:00",
+  "last_run": "2026-12-09T18:56:07+00:00",
   "message": "",
   "name": "Brno-sever",
   "status": "ok"
@@ -32,16 +32,13 @@
  "stred": {
   "board": "https://www.brno-stred.cz/potrebuji-si-vyridit/byty",
   "count": 7,
-  "diagnostics": {
-   "listings": 3,
-   "rows_seen": 7
-  },
-  "fail_streak": 0,
+  "diagnostics": {},
+  "fail_streak": 1,
   "last_ok": "2026-12-08T16:38:53+00:00",
-  "last_run": "2026-12-08T16:38:53+00:00",
-  "message": "",
+  "last_run": "2026-12-09T18:56:07+00:00",
+  "message": "ReadTimeout: HTTPSConnectionPool(host='www.brno-stred.cz', port=443): Read timed out. (read timeout=30)",
   "name": "Brno-střed",
-  "status": "ok"
+  "status": "error"
  },
  "zabovresky": {
   "board": "https://www.zabovresky.cz/uredni-deska/1",
@@ -52,8 +49,8 @@
    "rss_items": 50
   },
   "fail_streak": 0,
-  "last_ok": "2026-12-08T16:38:53+00:00",
-  "last_run": "2026-12-08T16:38:53+00:00",
+  "last_ok": "2026-12-09T18:56:07+00:00",
+  "last_run": "2026-12-09T18:56:07+00:00",
   "message": "",
   "name": "Brno-Žabovřesky",
   "status": "ok"
