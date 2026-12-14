@@ -12,18 +12,18 @@
 :root{
   --bg:#f4f3f0;--surface:#fff;--ink:#1b1d1c;--muted:#7b807d;--line:#e6e5e0;--soft:#e9e8e3;
   --accent:#2d6a57;--alert:#b4431f;
-  --c-stred:#6f5fa8;--c-sever:#2f7f95;--c-zabovresky:#a87628;--c-kralovopole:#a8516f;
+  --c-stred:#6f5fa8;--c-sever:#2f7f95;--c-zabovresky:#a87628;--c-kralovopole:#a8516f;--c-zidenice:#5d7f2e;
   --font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#151716;--surface:#1e2120;--ink:#ecefed;--muted:#99a19d;--line:#2c302e;--soft:#262a28;
   --accent:#74c3aa;--alert:#f08a6c;
-  --c-stred:#b3a6ec;--c-sever:#6cc6dc;--c-zabovresky:#e0b367;--c-kralovopole:#e593b0;color-scheme:dark}}
+  --c-stred:#b3a6ec;--c-sever:#6cc6dc;--c-zabovresky:#e0b367;--c-kralovopole:#e593b0;--c-zidenice:#b5d77f;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#151716;--surface:#1e2120;--ink:#ecefed;--muted:#99a19d;--line:#2c302e;--soft:#262a28;
   --accent:#74c3aa;--alert:#f08a6c;
-  --c-stred:#b3a6ec;--c-sever:#6cc6dc;--c-zabovresky:#e0b367;--c-kralovopole:#e593b0;color-scheme:dark}
+  --c-stred:#b3a6ec;--c-sever:#6cc6dc;--c-zabovresky:#e0b367;--c-kralovopole:#e593b0;--c-zidenice:#b5d77f;color-scheme:dark}
 *{box-sizing:border-box}
 /* modern-normalize: stop iOS Safari from inflating text ("text autosizing") on narrow screens */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -245,14 +245,15 @@ footer{max-width:1120px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:v
 // Mapy.com API key is injected at deploy time (GitHub variable MAPY_API_KEY). Restrict it to your Pages domain.
 const MAPY_KEY = "__MAPY_API_KEY__";
 const HAS_KEY = MAPY_KEY && !MAPY_KEY.startsWith("__");
-const MC = {stred:"Brno-střed", sever:"Brno-sever", zabovresky:"Žabovřesky", kralovopole:"Královo Pole"};
-const ORDER = ["stred", "sever", "zabovresky", "kralovopole"];
+const MC = {stred:"Brno-střed", sever:"Brno-sever", zabovresky:"Žabovřesky", kralovopole:"Královo Pole", zidenice:"Židenice"};
+const ORDER = ["stred", "sever", "zabovresky", "kralovopole", "zidenice"];
 // Official boards (fallback when sources.json is not loaded yet)
 const BOARD = {
   stred: "https://www.brno-stred.cz/potrebuji-si-vyridit/byty",
   sever: "https://edeska.brno.cz/eDeska04/eDeskaAktualni.jsp",
   zabovresky: "https://www.zabovresky.cz/uredni-deska/1",
   kralovopole: "https://edeska.brno.cz/eDeska03/",
+  zidenice: "https://edeska.brno.cz/eDeska05/eDeskaAktualni.jsp",
 };
 // On <user>.github.io/<repo>/ link to the workflow page, where a signed-in owner can start a check.
 const RUN_URL = (() => { const m = location.hostname.match(/^([\w-]+)\.github\.io$/); const repo = location.pathname.split("/")[1];

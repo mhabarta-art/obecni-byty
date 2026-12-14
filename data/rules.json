@@ -155,6 +155,38 @@
     {"label": "Závazná registrace (PDF)", "url": "https://kralovopole.brno.cz/documents/12341157/13908917/registrace-k-pronajmu-bytu.pdf/682d591c-d9b4-ba75-453d-e214f7603e3f"},
     {"label": "Oznámení o trvání žádosti (PDF)", "url": "https://kralovopole.brno.cz/documents/12341157/13908917/Oznameni-o-trvani-na-zadosti-o-bezny-obecni-byt.pdf/8b1c7d15-fce3-83ff-ebdc-670153bf4b01"}
    ]
+  },
+  "zidenice": {
+   "basis": "Pravidla pronájmu bytů – část MČ Brno-Židenice (bydleni.brno.cz, 2026) a Kritéria výběru žadatelů MČ Brno-Židenice (verze z 2024)",
+   "summary": "Volné byty se zveřejňují na úřední desce MČ (eDeska) na 15 dní jako „nabídka volného bytu“. Evidovaní žadatelé se hlásí na konkrétní byt; nájemce vybírá Rada MČ podle bodů.",
+   "facts": [
+    ["Výběr", "body → Rada MČ"],
+    ["Zveřejnění bytu", "15 dní na úřední desce"],
+    ["Evidence", "Odbor bydlení ÚMČ Brno-Židenice"],
+    ["Obnova žádosti", "každý rok písemně (termín ověřit)"]
+   ],
+   "steps": [
+    {"title": "Zařazení do evidence", "text": "Jednotný formulář města (od 1. 1. 2026) s vybranou MČ Brno-Židenice, podává se na ÚMČ Brno-Židenice, Gajdošova 7. Žadatele eviduje Odbor bydlení; zápis MČ potvrdí do 30 dnů."},
+    {"title": "Sledovat nabídku", "text": "Byty vycházejí na úřední desce MČ (eDeska05) v kategorii „Městská část Brno Židenice“, obvykle po několika najednou, a visí 15 dní. Podmínky konkrétního bytu stanoví Rada MČ a jsou v PDF u nabídky."},
+    {"title": "Žádost o konkrétní byt", "text": "Postupujte podle PDF nabídky (termín a způsob podání jsou tam uvedeny)."},
+    {"title": "Obnova", "text": "Každý rok písemně oznámit MČ, že na zařazení do evidence pro příští rok trváte (neplatí v roce podání). Kdo to nestihne, je ze seznamu vyřazen."}
+   ],
+   "selection": [
+    "O nejvhodnějším žadateli rozhoduje Rada MČ podle počtu bodů.",
+    "Nezletilé dítě (děti) ve vlastní péči 3 b.",
+    "Zdroj příjmů (počítá se jen nejvyšší, u manželů/partnerů lepší z obou): zaměstnání či podnikání 10 b, důchod 10 b, student denního studia 1 b, dávky hmotné nouze 1 b, bez příjmu 0 b.",
+    "Důvody hodné zvláštního zřetele 0–5 b.",
+    "Doba trvání žádosti: do 12 měsíců 0 b, 12–23 měsíců 1 b, 24–47 měsíců 2 b, delší doba více (viz PDF kritérií)."
+   ],
+   "notes": [
+    "Bodová kritéria jsou z verze zveřejněné v roce 2024 – před podáním si ověřte, že platí.",
+    "Žadatel nesmí mít nesplněné závazky vůči městu Brnu (nájemné, poplatky, pokuty), jinak je vyřazen."
+   ],
+   "links": [
+    {"label": "Úřední deska MČ (nabídky bytů)", "url": "https://edeska.brno.cz/eDeska05/eDeskaAktualni.jsp"},
+    {"label": "Pravidla – část MČ Brno-Židenice (PDF)", "url": "https://bydleni.brno.cz/wp-content/uploads/2026/01/Pravidla-MC-ZIDENICE.pdf"},
+    {"label": "Kritéria výběru žadatelů, verze 2024 (PDF)", "url": "https://www.zidenice.eu/wp-content/uploads/2024/08/www.zidenice.eu-kriteria-a-zpusob-vyberu-zadatelu-o-pronajem-obecniho-bytu-v-mestske-casti-brno-zidenice_-schvalena.pdf"}
+   ]
   }
  }
 }

@@ -1,8 +1,17 @@
-"""Brno city eDeska (JSP) – used by Brno-sever (eDeska04) and Brno-Královo Pole (eDeska03).
+"""Brno city eDeska (JSP) – used by Brno-sever (eDeska04), Brno-Královo Pole (eDeska03)
+and Brno-Židenice (eDeska05).
 
 The board lists documents in a table: Kategorie | Název | Číslo jednací | Zveřejnit od | do | Dokument.
 We try, in order: a category link/filter for "Nabídky bytů", then paging through the whole board,
 keeping rows whose category or title looks like an apartment offer.
+
+Per-source options (SOURCES in main.py):
+  category_filter: False  – don't look for a "Nabídky bytů" category (Židenice has none; its offers sit in
+                            the generic "Městská část Brno Židenice" category), page through the whole board.
+  offer_cj / offer_title  – regexes (on folded text) that confirm an offer, e.g. Odbor bydlení in the
+                            číslo jednací ("/OB/") or "nabídka volného bytu" in the title. A row mentioning
+                            a flat that matches neither is not stored as an offer but reported for manual
+                            review (ctx.diagnostics["review"]), so a changed title format isn't missed silently.
 """
 from __future__ import annotations
 
@@ -19,6 +28,9 @@ CATEGORY_RE = re.compile(r"(?:nabidk|pronajm)\w*.{0,25}\bbyt", re.I)
 
 def _category_url(s, base: str) -> Optional[str]:
     for a in s.find_all("a"):
+        # Row titles are links too ("Pronájem bytu č. 17 … - nabídka volného bytu"): never a category.
+        if re.search(r"eDeskaDetail|download\.jsp", a.get("href", ""), re.I):
+            continue
         if CATEGORY_RE.search(util.fold(a.get_text(" "))):
             return link_url(a, base)
     return None
@@ -65,8 +77,15 @@ def _header_map(table) -> dict[str, int]:
     return {}
 
 
-def parse_rows(html: str, base: str, filtered: bool) -> tuple[list[dict], int]:
-    """Return raw row dicts and number of table rows seen (diagnostics)."""
+def parse_rows(html: str, base: str, filtered: bool, cfg: Optional[dict] = None,
+               review: Optional[list] = None) -> tuple[list[dict], int]:
+    """Return raw row dicts and number of table rows seen (diagnostics).
+
+    With cfg offer_cj/offer_title set, rows that look like a flat offer but match neither pattern
+    are appended to `review` instead of being returned."""
+    cfg = cfg or {}
+    strict_cj = re.compile(cfg["offer_cj"], re.I) if cfg.get("offer_cj") else None
+    strict_title = re.compile(cfg["offer_title"], re.I) if cfg.get("offer_title") else None
     s = soup(html)
     rows, seen = [], 0
     for table in s.find_all("table"):
@@ -92,7 +111,16 @@ def parse_rows(html: str, base: str, filtered: bool) -> tuple[list[dict], int]:
             # or bulk notices, so the title itself must mention a flat ("byt č. 5", "2+1").
             title_is_flat = bool(re.search(r"\bbyt\b|\bbyt(u|y|ech)\b|\b[1-6]\s*\+\s*(kk|1)\b", ftitle)) \
                 and not re.search(r"nebyt|\bpsp\b|garaz|pozem|zameru", ftitle)
-            if not ((flat_category and title_is_flat) or util.looks_like_flat_offer(category, title)):
+            generic = (flat_category and title_is_flat) or util.looks_like_flat_offer(category, title)
+            if strict_cj or strict_title:
+                confirmed = bool((strict_cj and strict_cj.search(cj)) or (strict_title and strict_title.search(ftitle)))
+                mentions_flat = bool(re.search(r"\bbyt(u|y)?\b", ftitle)) and not re.search(r"nebyt", ftitle)
+                if not (confirmed and (generic or mentions_flat)):
+                    if generic and review is not None:
+                        a = tr.find("a", href=True)
+                        review.append({"title": title, "cj": cj, "url": link_url(a, base) if a else base})
+                    continue
+            elif not generic:
                 continue
             atts = []
             for a in tr.find_all("a"):
@@ -105,6 +133,37 @@ def parse_rows(html: str, base: str, filtered: bool) -> tuple[list[dict], int]:
                 "published_to": util.parse_date(dates[1]) if len(dates) > 1 else None,
             })
     return rows, seen
+
+
+# Židenice: "Pronájem bytu č. 17 v domě Kosmákova 44, 1+1 - nabídka volného bytu",
+#           "Pronájem bytu č. 20 v domě Porhajmova 18 v Brně, 1+KK - nabídka volného bytu"
+UNIT_IN_HOUSE = re.compile(
+    r"^\s*(?:pron[áa]jem\s+)?bytu?\s+č\.?\s*(\d+)\s+v\s+domě\s+(.+?\d+[a-zA-Z]?(?:/\d+)?)"
+    r"(?:\s+v\s+Brně)?\s*(?:,\s*([1-6])\s*\+\s*(kk|1)\b)?", re.I)
+OFFER_SUFFIX = re.compile(r"\s*[-–]\s*nabídka\s+volného\s+bytu(?:\s+k\s+pronájmu)?\s*$", re.I)
+
+
+def tidy_title(row: dict) -> dict:
+    """Shorten offer titles to the "Ulice 12, byt č. 5" form used by the other districts and pull out
+    address / flat number / dispozice. Titles in other formats are returned unchanged."""
+    title = OFFER_SUFFIX.sub("", row["title"])
+    if title == row["title"] and not UNIT_IN_HOUSE.match(title):
+        return row
+    out = {**row, "title": title}
+    m = UNIT_IN_HOUSE.match(title)
+    if m:
+        unit, addr = m.group(1), m.group(2).strip()
+        out.update(title=f"{addr}, byt č. {unit}", address=addr, unit=unit)
+        if m.group(3):
+            out["dispozice"] = f"{m.group(3)}+{m.group(4).lower()}"
+    else:
+        f = FLAT_IN_TITLE.findall(title)
+        if len(f) == 1:
+            out.update(address=f[0][0].strip(), unit=f[0][1])
+        d = re.search(r"\b([1-6])\s*\+\s*(kk|1)\b", title, re.I)
+        if d:
+            out["dispozice"] = f"{d.group(1)}+{d.group(2).lower()}"
+    return out
 
 
 FLAT_IN_TITLE = re.compile(r"([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^,]*?\s\d+[a-zA-Z]?(?:/\d+)?)\s*,\s*byt\s*(?:č\.?\s*)?(\d+)", re.I)
@@ -151,8 +210,9 @@ def scrape(source: str, cfg: dict, ctx: Context) -> list[dict]:
 
     filtered = False
     pages: list[tuple[str, str]] = []
-    cat_url = _category_url(s, final)
-    form = None if cat_url else _category_form(s, final)
+    use_cat = cfg.get("category_filter", True)
+    cat_url = _category_url(s, final) if use_cat else None
+    form = None if (cat_url or not use_cat) else _category_form(s, final)
     if cat_url:
         html, final = ctx.fetch(cat_url)
         filtered = True
@@ -179,11 +239,11 @@ def scrape(source: str, cfg: dict, ctx: Context) -> list[dict]:
     if len(pages) > 1 or filtered:
         ctx.snapshot(f"{source}-list", pages[0][1])
 
-    offers, rows_seen = {}, 0
+    offers, rows_seen, review = {}, 0, []
     for base, h in pages:
-        rows, n = parse_rows(h, base, filtered)
+        rows, n = parse_rows(h, base, filtered, cfg, review)
         rows_seen += n
-        for r in [x for row in rows for x in split_multi(row, ctx)]:
+        for r in [tidy_title(x) for row in rows for x in split_multi(row, ctx)]:
             key = (r["cj"] or r["title"]) + "|" + r["title"]
             o = new_offer(source, cfg["name"], (r["attachments"][0]["url"] if r["attachments"] else base),
                           r["title"], key=key)
@@ -200,6 +260,8 @@ def scrape(source: str, cfg: dict, ctx: Context) -> list[dict]:
                 o["url"] = detail
             offers[o["id"]] = o
     ctx.diagnostics["rows_seen"] = rows_seen
+    if review:
+        ctx.diagnostics["review"] = review
 
     for o in offers.values():
         enrich_from_pdfs(o, ctx)

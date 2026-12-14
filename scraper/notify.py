@@ -50,13 +50,14 @@ def _offer_html(o: dict) -> str:
             + "<br>".join(rows) + "</div>")
 
 
-def build(offers, sources, new_ids, broken) -> tuple[str, str] | None:
+def build(offers, sources, new_ids, broken, review=None) -> tuple[str, str] | None:
     by_id = {o["id"]: o for o in offers}
     new = [by_id[i] for i in new_ids if i in by_id]
     today = date.today()
     soon = [o for o in offers if o.get("active") and o.get("uzaverka") and not o.get("reminded")
             and 0 <= (date.fromisoformat(o["uzaverka"]) - today).days <= REMIND_DAYS and o["id"] not in new_ids]
-    if not (new or soon or broken):
+    review = review or []
+    if not (new or soon or broken or review):
         return None
     for o in soon:
         o["reminded"] = True
@@ -73,6 +74,14 @@ def build(offers, sources, new_ids, broken) -> tuple[str, str] | None:
                         f"{html.escape(sources[k].get('message', ''))}</li>" for k in broken)
         parts.append("<h2>⚠️ Zdroj se nepodařilo načíst</h2><p>Zkontrolujte desku ručně, než se to opraví:</p>"
                      f"<ul>{items}</ul>")
+    if review:
+        subj.append("k ruční kontrole: " + str(len(review)))
+        items = "".join(f"<li><b>{html.escape(r['district'])}</b>: <a href='{html.escape(r.get('url') or r['board'])}'>"
+                        f"{html.escape(r['title'])}</a>{' (č. j. ' + html.escape(r['cj']) + ')' if r.get('cj') else ''}</li>"
+                        for r in review)
+        parts.append("<h2>🔎 Možná nabídka bytu – zkontrolujte ručně</h2>"
+                     "<p>Položka na desce zmiňuje byt, ale nemá obvyklý tvar nabídky, takže ji přehled nezobrazuje:</p>"
+                     f"<ul>{items}</ul>")
     app = os.getenv("APP_URL")
     footer = f'<p><a href="{html.escape(app)}">Otevřít přehled</a></p>' if app else ""
     body = ('<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px">'
@@ -81,8 +90,8 @@ def build(offers, sources, new_ids, broken) -> tuple[str, str] | None:
     return "Obecní byty: " + ", ".join(subj), body
 
 
-def maybe_send(offers, sources, new_ids, broken) -> None:
-    built = build(offers, sources, new_ids, broken)
+def maybe_send(offers, sources, new_ids, broken, review=None) -> None:
+    built = build(offers, sources, new_ids, broken, review)
     if not built:
         util.log.info("nothing to notify")
         return

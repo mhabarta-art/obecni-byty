@@ -231,3 +231,44 @@ def test_stred_offer_page_taken_down():
     cfg = {"name": "Brno-střed", "url": "https://www.brno-stred.cz/potrebuji-si-vyridit/byty"}
     assert brnostred.scrape("stred", cfg, c) == []
     assert c.diagnostics["no_current_offer"] is True
+
+
+ZIDENICE_CFG = {"name": "Brno-Židenice", "url": "https://edeska.brno.cz/eDeska05/eDeskaAktualni.jsp",
+                "category_filter": False, "offer_cj": r"/OB/", "offer_title": r"nabidka volneho bytu"}
+
+
+def test_edeska_zidenice():
+    """Židenice: no flat category, offers recognised by /OB/ in č. j. or the title; the rest is review."""
+    c = ctx({"eDeska05": "edeska_zidenice.html"})
+    offers = edeska.scrape("zidenice", ZIDENICE_CFG, c)
+    by_title = {o["title"]: o for o in offers}
+    assert set(by_title) == {"Kosmákova 44, byt č. 17", "Porhajmova 18, byt č. 20", "Boettingrova 15, byt č. 11, 2+1"}
+    k = by_title["Kosmákova 44, byt č. 17"]
+    assert (k["address"], k["unit"], k["dispozice"]) == ("Kosmákova 44", "17", "1+1")
+    assert k["cj"] == "BZID 09482/26/OB/Hol Hol"
+    assert (k["published_from"], k["published_to"]) == ("2026-12-07", "2026-12-22")
+    assert "eDeskaDetail.jsp" in k["url"]
+    assert any("download.jsp" in a["url"] for a in k["attachments"])
+    p = by_title["Porhajmova 18, byt č. 20"]
+    assert (p["address"], p["dispozice"]) == ("Porhajmova 18", "1+kk")
+    b = by_title["Boettingrova 15, byt č. 11, 2+1"]
+    assert (b["address"], b["unit"], b["dispozice"]) == ("Boettingrova 15", "11", "2+1")
+    # the decoy "Pronájmy a prodeje obecních bytů" option must not be used – whole board is read
+    assert c.diagnostics["category_filter"] == "none"
+    assert len(c.fetch.calls) == 1 + 3  # board + one PDF per offer
+    # a flat mentioned in an unusual format is not an offer, but goes to manual review
+    assert [r["title"] for r in c.diagnostics["review"]] == ["Volný byt Strakatého 3, byt č. 5 – záměr pronájmu"]
+
+
+def test_edeska_title_link_is_not_a_category():
+    """A row title like "… - nabídka volného bytu" is a detail link, never the category filter."""
+    s = edeska.soup((FX / "edeska_zidenice.html").read_text("utf-8"))
+    assert edeska._category_url(s, "https://edeska.brno.cz/eDeska05/") is None
+
+
+def test_notify_review_section():
+    from scraper import notify
+    built = notify.build([], {}, [], [], [{"district": "Brno-Židenice", "title": "Volný byt X 1", "cj": "BZID 1/26/OMDŽ",
+                                           "url": "https://edeska.brno.cz/eDeska05/eDeskaDetail.jsp?detailId=1",
+                                           "board": "https://edeska.brno.cz/eDeska05/"}])
+    assert built and "k ruční kontrole: 1" in built[0] and "Volný byt X 1" in built[1]

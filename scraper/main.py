@@ -32,6 +32,14 @@ SOURCES = {
     "kralovopole": {"name": "Brno-Královo Pole", "kind": edeska,
                     "url": "https://edeska.brno.cz/eDeska03/eDeskaAktualni.jsp",
                     "board": "https://edeska.brno.cz/eDeska03/"},
+    # Židenice has no "Nabídky bytů" category: offers are in "Městská část Brno Židenice" among land
+    # leases etc. Confirm them by Odbor bydlení in the č. j. ("BZID 09482/26/OB/Hol") or the title.
+    "zidenice": {"name": "Brno-Židenice", "kind": edeska,
+                 "url": "https://edeska.brno.cz/eDeska05/eDeskaAktualni.jsp",
+                 "board": "https://edeska.brno.cz/eDeska05/eDeskaAktualni.jsp",
+                 "category_filter": False,
+                 "offer_cj": r"/OB/",
+                 "offer_title": r"nabidka volneho bytu"},
 }
 
 
@@ -73,6 +81,7 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
 
     new_ids: list[str] = []
     newly_broken: list[str] = []
+    review_new: list[dict] = []  # possible offers in an unexpected format, to check by hand
     for key, cfg in SOURCES.items():
         if only and key not in only:
             continue
@@ -98,6 +107,13 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
             st.update(status="warning", message="Na stránce nebyla nalezena žádná položka – možná se změnila struktura webu.")
         else:
             st.update(status="ok", message="")
+        review = ctx.diagnostics.get("review") or []
+        seen_review = set(st.get("review_seen", []))
+        for r in review:
+            rk = (r.get("cj") or "") + "|" + r.get("title", "")
+            if rk not in seen_review:
+                review_new.append({**r, "source": key, "district": cfg["name"], "board": cfg["board"]})
+        st["review_seen"] = sorted(seen_review | {(r.get("cj") or "") + "|" + r.get("title", "") for r in review})[-200:]
         sources[key] = st
 
         info = [o for o in found if util.looks_like_info_doc(o)]
@@ -158,7 +174,7 @@ def run(only: set[str] | None, snapshots: bool, email: bool) -> int:
     save("meta.json", {"updated": now, "new_last_run": new_ids})
 
     if email:
-        notify.maybe_send(ordered, sources, new_ids, newly_broken)
+        notify.maybe_send(ordered, sources, new_ids, newly_broken, review_new)
         save("offers.json", ordered)  # 'reminded' flags may have changed
     util.log.info("done: %d offers (%d new)", len(ordered), len(new_ids))
     return 0
