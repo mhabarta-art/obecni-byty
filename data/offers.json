@@ -1,86 +1,6 @@
 [
  {
   "active": true,
-  "address": "Antonína Macka 9",
-  "attachments": [
-   {
-    "name": "detail",
-    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507"
-   },
-   {
-    "name": "Brno_Antonina_Macka_9_byt_c._31_1_kk_.pdf",
-    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19514"
-   }
-  ],
-  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
-  "cj": "BKPO/042915/2026/2700/KRAO BYT",
-  "dispozice": "1+kk",
-  "district": "Brno-Královo Pole",
-  "first_seen": "2026-12-14T12:46:39+00:00",
-  "id": "03eac34cfed9",
-  "last_seen": "2026-12-30T12:47:47+00:00",
-  "najem_celkem": 3809.0,
-  "najem_m2": 174.29,
-  "pdf_checked": 2,
-  "photos": [],
-  "plocha_m2": 21.86,
-  "podlazi": "5. NP",
-  "prohlidka": "2026-12-21T15:15",
-  "published_from": "2026-12-14",
-  "published_to": "2026-12-30",
-  "reminded": false,
-  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 14.12.2026 – 29.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
-  "source": "kralovopole",
-  "title": "Antonína Macka 9, byt č. 31",
-  "typ": [
-   "byt zvláštního určení"
-  ],
-  "unit": "31",
-  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507",
-  "vytah": true
- },
- {
-  "active": true,
-  "address": "Palackého třída 142",
-  "attachments": [
-   {
-    "name": "detail",
-    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507"
-   },
-   {
-    "name": "Brno_Palackeho_trida_142_byt_c._6_2_1_.pdf",
-    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19513"
-   }
-  ],
-  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
-  "cj": "BKPO/042915/2026/2700/KRAO BYT",
-  "dispozice": "2+1",
-  "district": "Brno-Královo Pole",
-  "first_seen": "2026-12-14T12:46:39+00:00",
-  "id": "e07e3c546c23",
-  "last_seen": "2026-12-30T12:47:47+00:00",
-  "najem_celkem": 10105.0,
-  "najem_m2": 174.29,
-  "pdf_checked": 2,
-  "photos": [],
-  "plocha_m2": 57.98,
-  "podlazi": "3. NP",
-  "prohlidka": "2026-12-21T16:00",
-  "published_from": "2026-12-14",
-  "published_to": "2026-12-30",
-  "reminded": false,
-  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 14.12.2026 – 29.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
-  "source": "kralovopole",
-  "title": "Palackého třída 142, byt č. 6",
-  "typ": [
-   "byt zvláštního určení"
-  ],
-  "unit": "6",
-  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507",
-  "vytah": false
- },
- {
-  "active": true,
   "address": "Botanická 66",
   "attachments": [
    {
@@ -737,6 +657,88 @@
   "sticky_days": 30,
   "title": "MČ BŽ - pronájem obecního bytu Záhřebská 14, byt č. 14",
   "url": "https://www.zabovresky.cz/vismo/dokumenty2.asp?id_org=80902&id=31011"
+ },
+ {
+  "active": false,
+  "address": "Antonína Macka 9",
+  "attachments": [
+   {
+    "name": "detail",
+    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507"
+   },
+   {
+    "name": "Brno_Antonina_Macka_9_byt_c._31_1_kk_.pdf",
+    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19514"
+   }
+  ],
+  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
+  "cj": "BKPO/042915/2026/2700/KRAO BYT",
+  "dispozice": "1+kk",
+  "district": "Brno-Královo Pole",
+  "first_seen": "2026-12-14T12:46:39+00:00",
+  "gone_since": "2026-12-31T13:02:47+00:00",
+  "id": "03eac34cfed9",
+  "last_seen": "2026-12-30T12:47:47+00:00",
+  "najem_celkem": 3809.0,
+  "najem_m2": 174.29,
+  "pdf_checked": 2,
+  "photos": [],
+  "plocha_m2": 21.86,
+  "podlazi": "5. NP",
+  "prohlidka": "2026-12-21T15:15",
+  "published_from": "2026-12-14",
+  "published_to": "2026-12-30",
+  "reminded": false,
+  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 14.12.2026 – 29.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
+  "source": "kralovopole",
+  "title": "Antonína Macka 9, byt č. 31",
+  "typ": [
+   "byt zvláštního určení"
+  ],
+  "unit": "31",
+  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507",
+  "vytah": true
+ },
+ {
+  "active": false,
+  "address": "Palackého třída 142",
+  "attachments": [
+   {
+    "name": "detail",
+    "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507"
+   },
+   {
+    "name": "Brno_Palackeho_trida_142_byt_c._6_2_1_.pdf",
+    "url": "https://edeska.brno.cz/eDeska03/download.jsp?idPriloha=19513"
+   }
+  ],
+  "category": "Pronájmy a prodeje obecních bytů a nebytových prostor",
+  "cj": "BKPO/042915/2026/2700/KRAO BYT",
+  "dispozice": "2+1",
+  "district": "Brno-Královo Pole",
+  "first_seen": "2026-12-14T12:46:39+00:00",
+  "gone_since": "2026-12-31T13:02:47+00:00",
+  "id": "e07e3c546c23",
+  "last_seen": "2026-12-30T12:47:47+00:00",
+  "najem_celkem": 10105.0,
+  "najem_m2": 174.29,
+  "pdf_checked": 2,
+  "photos": [],
+  "plocha_m2": 57.98,
+  "podlazi": "3. NP",
+  "prohlidka": "2026-12-21T16:00",
+  "published_from": "2026-12-14",
+  "published_to": "2026-12-30",
+  "reminded": false,
+  "snippet": "Statutární město Brno Městská část Brno – Královo Pole Odbor správy bytového a nebytového fondu Úřadu městské části NABÍDKA NA PRONÁJEM BĚŽNÉHO OBECNÍHO BYTU ZVEŘEJNĚNO: 14.12.2026 – 29.12.2026 Zájemci, kteří jsou registrování jako žadatelé o pronájem obecního bytu v městské části Brno – Královo Pole, mohou požádat o níže uvedený byt prostřednictvím registračního lístku, který je třeba doručit na podatelnu Úřadu městské části Brno-Královo Pole. Výběr budoucího nájemce se řídí „Pravidly pronájmu bytů v majetku statutárního města Brna svěřených městské části Brno-Královo Pole“. Popis bytu: adres",
+  "source": "kralovopole",
+  "title": "Palackého třída 142, byt č. 6",
+  "typ": [
+   "byt zvláštního určení"
+  ],
+  "unit": "6",
+  "url": "https://edeska.brno.cz/eDeska03/eDeskaDetail.jsp?detailId=19507",
+  "vytah": false
  },
  {
   "active": false,
